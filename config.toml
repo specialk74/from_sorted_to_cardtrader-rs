@@ -1,0 +1,76 @@
+# Configurazione di sorted2cardtrader.
+#
+# Questo file è incorporato nel binario come configurazione predefinita.
+# Per personalizzarlo, copialo, modificalo e passalo con `--config mio.toml`.
+# Valori non elencati qui NON vengono indovinati: la riga finisce in scartate.csv.
+
+# Valuta della colonna "Current Price (<fonte>_...)" di Sorted, ricavata dal
+# nome della fonte tra parentesi. Le valute ammesse sono "EUR" e "USD".
+# Se la fonte è in USD, `convert` richiede `--usd-eur`.
+[price_sources]
+cardmarket = "EUR"
+tcgplayer = "USD"
+
+# Condizione Sorted -> condizione CardTrader.
+# Valori CardTrader ammessi: "Mint", "Near Mint", "Slightly Played",
+# "Moderately Played", "Played", "Heavily Played", "Poor".
+[conditions]
+Mint = "Near Mint"
+NearMint = "Near Mint"
+Excellent = "Slightly Played"
+Good = "Moderately Played"
+LightPlayed = "Played"
+Played = "Heavily Played"
+Poor = "Poor"
+
+# Lingua Sorted -> lingua CardTrader. Le lingue non elencate restano invariate,
+# purché siano tra quelle note: en, it, fr, de, es, pt, jp, kr, zh-CN, zh-TW, ru.
+[languages]
+jp = "jp"
+ko = "kr"
+cn = "zh-CN"
+tw = "zh-TW"
+
+# Un blocco per ogni valore della colonna "Collection" di Sorted.
+#
+#   cardtrader_name      nome del gioco in GET /games (usato da check-sets)
+#   output_file          nome del CSV prodotto per il gioco
+#   expansion_code_case  "lower", "upper" o "keep": come scrivere il codice set
+#                        quando set_map.json non ha una corrispondenza
+#   foil_column          aggiunge la colonna `foil`
+#   first_edition_column aggiunge la colonna `first_edition`
+#   other_printings      cosa fare con i Printing non elencati:
+#                        "reject"      -> riga in scartate.csv
+#                        "foil_review" -> foil = true e avviso nel report
+#
+# [games.<collection>.printings] associa ogni valore di Printing a:
+#   foil = true/false, first_edition = true/false,
+#   review = true per elencarlo nel report come "da verificare".
+
+[games.mtg]
+cardtrader_name = "Magic"
+output_file = "mtg.csv"
+expansion_code_case = "lower"
+foil_column = true
+first_edition_column = false
+other_printings = "foil_review"
+
+[games.mtg.printings]
+Normal = { foil = false }
+Foil = { foil = true }
+
+[games.ygo]
+cardtrader_name = "Yu-Gi-Oh!"
+output_file = "ygo.csv"
+expansion_code_case = "lower"
+foil_column = false
+first_edition_column = true
+other_printings = "reject"
+
+[games.ygo.printings]
+"1st Edition" = { first_edition = true }
+Unlimited = { first_edition = false }
+# "Limited Edition" è una stampa distinta: su CardTrader potrebbe avere un
+# blueprint diverso. Viene esportata ma elencata nel report.
+"Limited Edition" = { first_edition = false, review = true }
+Limited = { first_edition = false, review = true }
