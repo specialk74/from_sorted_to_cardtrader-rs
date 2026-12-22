@@ -1,0 +1,6 @@
+[package]
+name = "from_sorted_to_cardtrader-rs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
